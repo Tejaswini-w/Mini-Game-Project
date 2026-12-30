@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Blitz - Quiz Game</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #14142b, #30205b);
+    color: white;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+.container {
+    max-width: 700px;
+    margin: auto;
+}
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+header h1 {
+    font-size: 38px;
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
+header p {
+    color: #c4b5fd;
+}
+.quiz-card {
+    background: #ffffff;
+    color: #222;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px #0005;
+}
+.question-number {
+    color: #7952d6;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+.option {
+    display: block;
+    padding: 13px;
+    margin: 10px 0;
+    background: #f1efff;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.option:hover {
+    background: #e1d9ff;
+    border-color: #8b5cf6;
+}
+.option input {
+    margin-right: 10px;
+    accent-color: #7952d6;
+}
+.feedback {
+    display: none;
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+/* Correct answer feedback */
+.option:has(input:checked) {
+    border-color: #7952d6;
+}
+.option:has(input[value="correct"]:checked) {
+    background: #d1fae5;
+    border-color: #10b981;
+}
+.option:has(input[value="wrong"]:checked) {
+    background: #fee2e2;
+    border-color: #ef4444;
+}
+.quiz-card:has(input[value="correct"]:checked)
+.feedback.correct {
+    display: block;
+    color: #047857;
+    background: #d1fae5;
+}
+.quiz-card:has(input[value="wrong"]:checked)
+.feedback.wrong {
+    display: block;
+    color: #b91c1c;
+    background: #fee2e2;
+}
+footer {
+    text-align: center;
+    color: #c4b5fd;
+    margin-top: 25px;
+    font-size: 13px;
+}
+@media(max-width: 480px) {
+    header h1 {
+        font-size: 30px;
+    }
+    .quiz-card {
+        padding: 18px;
+    }
+    h2 {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+    <h1>⚡ Brain Blitz</h1>
+    <p>Challenge Your Mind • Test Your Knowledge</p>
+</header>
+<!-- Question 1 -->
+<div class="quiz-card">
+    <p class="question-number">QUESTION 01 / 05</p>
+    <h2>1. What does HTML stand for?</h2>
+    <label class="option">
+        <input type="radio" name="q1" value="wrong">
+        Hyper Text Makeup Language
+    </label>
+    <label class="option">
+        <input type="radio" name="q1" value="correct">
+        Hyper Text Markup Language
+    </label>
+    <label class="option">
+        <input type="radio" name="q1" value="wrong">
+        High Text Machine Language
+    </label>
+    <div class="feedback correct">✓ Correct Answer! Well done!</div>
+    <div class="feedback wrong">✗ Incorrect! Try the correct option next time.</div>
+</div>
+<!-- Question 2 -->
+<div class="quiz-card">
+    <p class="question-number">QUESTION 02 / 05</p>
+    <h2>2. Which language is used for styling web pages?</h2>
+    <label class="option">
+        <input type="radio" name="q2" value="wrong">
+        HTML
+    </label>
+    <label class="option">
+        <input type="radio" name="q2" value="correct">
+        CSS
+    </label>
+    <label class="option">
+        <input type="radio" name="q2" value="wrong">
+        Python
+    </label>
+    <div class="feedback correct">✓ Correct Answer! Great job!</div>
+    <div class="feedback wrong">✗ Incorrect! The answer is CSS.</div>
+</div>
+<!-- Question 3 -->
+<div class="quiz-card">
+    <p class="question-number">QUESTION 03 / 05</p>
+    <h2>3. Which tag is used to create a hyperlink?</h2>
+    <label class="option">
+        <input type="radio" name="q3" value="correct">
+        &lt;a&gt;
+    </label>
+    <label class="option">
+        <input type="radio" name="q3" value="wrong">
+        &lt;p&gt;
+    </label>
+    <label class="option">
+        <input type="radio" name="q3" value="wrong">
+        &lt;h1&gt;
+    </label>
+    <div class="feedback correct">✓ Correct Answer!</div>
+    <div class="feedback wrong">✗ Incorrect! The answer is &lt;a&gt;.</div>
+</div>
+<!-- Question 4 -->
+<div class="quiz-card">
+    <p class="question-number">QUESTION 04 / 05</p>
+    <h2>4. Which property changes text color in CSS?</h2>
+    <label class="option">
+        <input type="radio" name="q4" value="wrong">
+        background
+    </label>
+    <label class="option">
+        <input type="radio" name="q4" value="wrong">
+        font-size
+    </label>
+    <label class="option">
+        <input type="radio" name="q4" value="correct">
+        color
+    </label>
+    <div class="feedback correct">✓ Correct Answer!</div>
+    <div class="feedback wrong">✗ Incorrect! The answer is color.</div>
+</div>
+<!-- Question 5 -->
+<div class="quiz-card">
+    <p class="question-number">QUESTION 05 / 05</p>
+    <h2>5. Which HTML tag is used to insert an image?</h2>
+    <label class="option">
+        <input type="radio" name="q5" value="wrong">
+        &lt;image&gt;
+    </label>
+    <label class="option">
+        <input type="radio" name="q5" value="correct">
+        &lt;img&gt;
+    </label>
+    <label class="option">
+        <input type="radio" name="q5" value="wrong">
+        &lt;picture-url&gt;
+    </label>
+    <div class="feedback correct">✓ Correct Answer! Excellent!</div>
+    <div class="feedback wrong">✗ Incorrect! The answer is &lt;img&gt;.</div>
+</div>
+<footer>
+    <p>⚡ Brain Blitz Quiz Game</p>
+    <p>Developed using HTML & CSS only</p>
+</footer>
+</div>
+</body>
+</html>
